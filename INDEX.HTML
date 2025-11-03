@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container glass">
+    <h1>💸 Expense Tracker</h1>
+
+    <!-- Circular Balance Display -->
+    <div class="balance-circle">
+      <svg width="160" height="160">
+        <circle class="bg" cx="80" cy="80" r="70"></circle>
+        <circle class="progress" cx="80" cy="80" r="70"></circle>
+      </svg>
+      <div class="balance-text">
+        <p>Balance</p>
+        <h2>$<span id="balance">0.00</span></h2>
+      </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="transaction-form">
+      <h3>Add New Transaction</h3>
+      <form id="transactionForm">
+        <input type="text" id="transactionName" placeholder="Transaction Name" required />
+        <input type="number" id="transactionAmount" placeholder="Amount" required />
+        <select id="transactionType">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <button type="submit">+ Add Transaction</button>
+      </form>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="transaction-history">
+      <h3>Transaction History</h3>
+      <ul id="transactionList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

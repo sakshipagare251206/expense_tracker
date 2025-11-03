@@ -1,0 +1,156 @@
+/* Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(circle at top left, #141e30, #243b55);
+  color: #fff;
+}
+
+.container {
+  width: 420px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+}
+
+/* Circular Balance UI */
+.balance-circle {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 30px;
+}
+
+circle {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+circle.bg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+circle.progress {
+  stroke: #4caf50;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.balance-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.balance-text p {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.balance-text h2 {
+  font-size: 1.8rem;
+  margin-top: 5px;
+}
+
+/* Form */
+.transaction-form {
+  margin-bottom: 25px;
+}
+
+form input, form select, form button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 10px;
+  border: none;
+  font-size: 15px;
+  outline: none;
+}
+
+form input, form select {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+form input::placeholder {
+  color: #ddd;
+}
+
+form button {
+  background-color: #4caf50;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+}
+
+/* Transaction List */
+.transaction-history ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.transaction-item {
+  background: rgba(255, 255, 255, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 6px 0;
+  animation: slideIn 0.5s ease;
+}
+
+.transaction-item.income {
+  border-left: 5px solid #4caf50;
+}
+
+.transaction-item.expense {
+  border-left: 5px solid #ff5252;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #ff5252;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+
+@keyframes slideIn {
+  from {opacity: 0; transform: translateX(-20px);}
+  to {opacity: 1; transform: translateX(0);}
+}
